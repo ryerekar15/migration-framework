@@ -1,0 +1,5 @@
+pyspark==3.5.6
+pyyaml
+pytest
+faker
+psycopg[binary]
