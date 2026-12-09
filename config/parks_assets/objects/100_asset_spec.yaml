@@ -1,0 +1,23 @@
+object: asset_spec
+load_order: 100
+source: extract
+file: asset_spec.csv
+target_table: tgt_asset_spec
+constants:
+  site_id: CITY01
+value_maps:
+  value:
+    map: surface_map
+    when: "attr_id = 'SURFACE_TYPE'"
+required: [asset_num, site_id, attr_id, value]
+parents:
+  - column: asset_num
+    references: tgt_asset.asset_num
+    rule_on_missing: R-SPC-03
+    rule_on_blocked: R-SPC-03
+checks:
+  - rule: R-SPC-01
+    sql: spec_attr_in_class.sql
+    params: {owner_table: tgt_asset, owner_id: asset_num, object_type: ASSET}
+  - rule: R-SPC-02
+    sql: spec_value_in_domain.sql

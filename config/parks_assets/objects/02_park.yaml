@@ -1,0 +1,11 @@
+# Parks already exist in the target (pre-load); playgrounds point to them.
+object: park
+load_order: 2
+source: preload
+file: parks.csv
+target_table: tgt_location
+constants:
+  site_id: CITY01
+  class_id: PARK
+  location_type: OPERATING
+required: [location_id, site_id, description, status]

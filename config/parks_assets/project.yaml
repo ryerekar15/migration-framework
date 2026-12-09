@@ -1,0 +1,50 @@
+# The project file: where the data comes from, where it goes, and what the target tables look like.
+# Switching client or target changes this file (and env/*.yaml), not the code.
+project: parks_assets
+spec_version: 1               # bump this when you change any file under config/parks_assets
+
+source:
+  adapter: csv_extract
+  extract_path: "{data_root}/landing/parks_assets/{extract_id}"   # one folder per extract
+  preload_path: "{data_root}/preload/parks_assets"                # records that already exist in the target
+
+target:
+  schema: tgt_parks_assets    # the loaded records
+control:
+  schema: ctl_parks_assets    # the pipeline's own state: runs, record state, errors
+
+# Target tables. Columns are in a fixed order: the same order builds the table and the row hash.
+# Every table also gets the audit columns row_hash, loaded_from_extract, extract_date,
+# last_run_id, loaded_at and target_updated_at.
+tables:
+  tgt_address:
+    business_key: [address_code]
+    columns: [address_code, street_number, street_name, city, postal_code, status]
+  tgt_domain_value:
+    business_key: [domain_id, value]
+    columns: [domain_id, value, description]
+  tgt_attribute:
+    business_key: [attr_id]
+    columns: [attr_id, description, data_type, domain_id]
+  tgt_class:
+    business_key: [class_id]
+    columns: [class_id, description, parent_class_id]
+  tgt_class_spec:
+    business_key: [class_id, attr_id, object_type]
+    columns: [class_id, attr_id, object_type]
+  tgt_location:
+    business_key: [location_id, site_id]
+    columns: [location_id, site_id, class_id, location_type, description, status, parent_location_id, address_code]
+  tgt_asset:
+    business_key: [asset_num, site_id]
+    columns: [asset_num, site_id, class_id, description, status, location_id, parent_asset_num, address_code, install_date]
+  tgt_location_spec:
+    business_key: [location_id, attr_id]
+    columns: [location_id, site_id, attr_id, value]
+  tgt_asset_spec:
+    business_key: [asset_num, attr_id]
+    columns: [asset_num, site_id, attr_id, value]
+
+objects_dir: objects
+maps_file: maps/value_maps.yaml
+rules_file: rules/rules.yaml

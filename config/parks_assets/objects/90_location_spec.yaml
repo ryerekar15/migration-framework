@@ -1,0 +1,24 @@
+# Specs: one row per location and attribute. They load after every location type.
+object: location_spec
+load_order: 90
+source: extract
+file: location_spec.csv
+target_table: tgt_location_spec
+constants:
+  site_id: CITY01
+value_maps:
+  value:
+    map: surface_map
+    when: "attr_id = 'SURFACE_TYPE'"   # only surface values are mapped
+required: [location_id, site_id, attr_id, value]
+parents:
+  - column: location_id
+    references: tgt_location.location_id
+    rule_on_missing: R-SPC-03
+    rule_on_blocked: R-SPC-03          # specs of a failed owner are BLOCKED with R-SPC-03
+checks:
+  - rule: R-SPC-01
+    sql: spec_attr_in_class.sql
+    params: {owner_table: tgt_location, owner_id: location_id, object_type: LOCATION}
+  - rule: R-SPC-02
+    sql: spec_value_in_domain.sql

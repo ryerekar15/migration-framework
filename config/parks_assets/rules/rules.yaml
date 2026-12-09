@@ -1,0 +1,16 @@
+# Every rule the pipeline can raise. The category decides who fixes it:
+#   DATA    = the source provider, through a corrected extract
+#   LOAD    = the migration team (pipeline or target setup)
+#   BLOCKED = nobody directly: the row's parent failed, fix the parent
+R-GEN-01: {category: DATA, description: Required field is empty}
+R-GEN-02: {category: DATA, description: Duplicate business key within the extract}
+R-GEN-03: {category: DATA, description: Value too long}
+R-LOC-02: {category: DATA, description: Parent location does not exist}
+R-LOC-03: {category: LOAD, description: Address code is inactive}
+R-AST-01: {category: DATA, description: Asset location does not exist}
+R-AST-02: {category: DATA, description: Parent asset does not exist}
+R-AST-03: {category: LOAD, description: Address code is inactive}
+R-SPC-01: {category: DATA, description: Attribute not defined for the record's class}
+R-SPC-02: {category: DATA, description: Value not in the attribute's domain}
+R-SPC-03: {category: BLOCKED, description: Owning location or asset not loaded}
+R-DEP-01: {category: BLOCKED, description: Parent record is REJECTED or BLOCKED}

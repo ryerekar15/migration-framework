@@ -1,0 +1,6 @@
+# AWS settings, used from Step 4. Fill in the bracketed values then.
+target: redshift
+glue_connection: redshift-migration
+redshift_tmp_dir: s3://<bucket>/redshift-tmp/
+redshift_iam_role: arn:aws:iam::<account-id>:role/RedshiftS3Role
+data_root: s3://<bucket>

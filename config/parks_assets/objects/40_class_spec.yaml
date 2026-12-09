@@ -1,0 +1,6 @@
+object: class_spec
+load_order: 40
+source: extract
+file: class_spec.csv
+target_table: tgt_class_spec
+required: [class_id, attr_id, object_type]

@@ -1,0 +1,20 @@
+object: asset_play_apparatus
+load_order: 70
+source: extract
+file: asset_play_apparatus.csv
+target_table: tgt_asset
+constants:
+  site_id: CITY01
+  class_id: APPARATUS
+value_maps:
+  status: status_map
+required: [asset_num, site_id, description, status, class_id, location_id, address_code]
+max_length:
+  description: 100
+parents:
+  - column: location_id
+    references: tgt_location.location_id
+    rule_on_missing: R-AST-01
+checks:
+  - rule: R-AST-03
+    sql: address_active.sql

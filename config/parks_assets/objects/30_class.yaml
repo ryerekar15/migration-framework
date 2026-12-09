@@ -1,0 +1,6 @@
+object: class
+load_order: 30
+source: extract
+file: class.csv
+target_table: tgt_class
+required: [class_id]

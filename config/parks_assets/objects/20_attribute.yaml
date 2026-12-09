@@ -1,0 +1,6 @@
+object: attribute
+load_order: 20
+source: extract
+file: attribute.csv
+target_table: tgt_attribute
+required: [attr_id, data_type]

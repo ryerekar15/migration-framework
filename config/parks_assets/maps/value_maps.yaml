@@ -1,0 +1,14 @@
+# Value maps: source value -> target value. Values not listed pass through unchanged.
+status_map:
+  DECOMMISSIONED: NOT OPERATING
+  BROKEN: NOT OPERATING
+  INACTIVE: NOT OPERATING
+  INVALID: NOT OPERATING
+  MISSING: NOT OPERATING
+  SEALED: NOT OPERATING
+
+surface_map:
+  Wood Fibre: Engineered Wood Fibre
+  Cedar Weave Mulch: Engineered Wood Fibre
+  Cedar Weave: Engineered Wood Fibre      # 'Cedar Weave ' after trimming
+  Rainbow Turf: Rubber - Rainbow Turf

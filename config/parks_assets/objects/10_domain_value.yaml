@@ -1,0 +1,6 @@
+object: domain_value
+load_order: 10
+source: extract
+file: domain_value.csv
+target_table: tgt_domain_value
+required: [domain_id, value]

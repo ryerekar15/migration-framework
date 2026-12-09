@@ -1,0 +1,7 @@
+# Service addresses. They already exist in the target, so they come from the pre-load folder.
+object: address
+load_order: 1
+source: preload
+file: addresses.csv
+target_table: tgt_address
+required: [address_code, status]

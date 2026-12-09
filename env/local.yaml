@@ -1,0 +1,8 @@
+# Laptop settings: PostgreSQL in Docker stands in for Redshift.
+target: postgres
+host: localhost
+port: 5432
+database: migration
+user: dev
+password: dev                 # local Docker password only; never put real passwords in Git
+data_root: data               # where the unzipped data/ folder is, relative to the repo

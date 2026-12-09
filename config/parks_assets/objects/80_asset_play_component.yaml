@@ -1,0 +1,23 @@
+object: asset_play_component
+load_order: 80
+source: extract
+file: asset_play_component.csv
+target_table: tgt_asset
+constants:
+  site_id: CITY01
+  class_id: COMPONENT
+value_maps:
+  status: status_map
+required: [asset_num, site_id, description, status, class_id, location_id, parent_asset_num, address_code]
+max_length:
+  description: 100
+parents:                        # parent asset first, so a blocked component points at its apparatus
+  - column: parent_asset_num
+    references: tgt_asset.asset_num
+    rule_on_missing: R-AST-02
+  - column: location_id
+    references: tgt_location.location_id
+    rule_on_missing: R-AST-01
+checks:
+  - rule: R-AST-03
+    sql: address_active.sql

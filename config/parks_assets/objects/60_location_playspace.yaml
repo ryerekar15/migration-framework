@@ -1,0 +1,21 @@
+object: location_playspace
+load_order: 60
+source: extract
+file: location_playspace.csv
+target_table: tgt_location
+constants:                      # columns the file does not have; the object sets them
+  site_id: CITY01
+  class_id: PLAYSPACE
+  location_type: OPERATING
+value_maps:
+  status: status_map
+required: [location_id, site_id, description, status, class_id, parent_location_id, address_code]
+max_length:
+  description: 100
+parents:                        # checked in this order; a failed parent makes the row BLOCKED
+  - column: parent_location_id
+    references: tgt_location.location_id
+    rule_on_missing: R-LOC-02
+checks:                         # load-time rules, one SQL file each, run in this order
+  - rule: R-LOC-03
+    sql: address_active.sql
