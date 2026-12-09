@@ -1,0 +1,3 @@
+location_id,description,status,parent_location_id,address_code
+PG-1,Test Park Playground,OPERATING,PK-1,AD-1
+PG-2,Lost Park Playground,OPERATING,PK-9,AD-1

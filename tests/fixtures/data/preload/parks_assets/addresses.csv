@@ -1,0 +1,3 @@
+address_code,street_number,street_name,city,postal_code,status
+AD-1,10,Main Street,Testville,A1A 1A1,ACTIVE
+AD-2,20,Old Road,Testville,A1A 1A2,INACTIVE

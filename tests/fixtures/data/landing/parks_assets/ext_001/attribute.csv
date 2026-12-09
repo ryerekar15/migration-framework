@@ -1,0 +1,4 @@
+attr_id,description,data_type,domain_id
+SURFACE_TYPE,Safety surface type,ALN,SURFACE
+FENCED,Fenced,ALN,YESNO
+WARD,Ward number,NUMERIC,

@@ -1,0 +1,2 @@
+location_id,description,status,parent_location_id,address_code
+PK-1,Test Park,OPERATING,ROOT,AD-1
