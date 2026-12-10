@@ -1,7 +1,6 @@
 class_id,description,parent_class_id
-PARKS_ASSETS,Parks assets root,
-PARK,Park,PARKS_ASSETS
-PLAYGROUND,Playground,PARKS_ASSETS
-PLAYSPACE,Playspace,PARKS_ASSETS
-APPARATUS,Play apparatus,PARKS_ASSETS
-COMPONENT,Play component,PARKS_ASSETS
+APPARATUS,Play apparatus,PLAYSPACE
+COMPONENT,Play component,APPARATUS
+PARK,Park,
+PLAYGROUND,Playground,PARK
+PLAYSPACE,Playspace,PLAYGROUND
